@@ -1,6 +1,3 @@
-# Muon Python Client TSS Protocol
-
-
 [Abstract](#Abstract)
 
 [Threshold Signature Scheme (TSS)](#Threshold-Signature-Scheme-TSS)
@@ -37,7 +34,7 @@ To achieve the above, a private key must be shared among **_n_** players so that
 
 ## Shamir Secret Sharing (SSS)
 
-One way to share a secret private key among **_n_** players and have **_t_** of them able to find it is using the [Shamir Secret Sharing](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing) method. Using this method, a random polynomial **_f(x) = a<sub>**_0_**</sub> + a<sub>**_1_**</sub>x + a<sub>**_2_**</sub>x<sup>**_2_** </sup>+ … + a<sub>**_T-1_**</sub>x<sup>**_t-1_**  </sup>_**is created where **_f(0)_** or **_a<sub>**_0_**</sub>_** is the secret to be shared and then **_n_** points of it are distributed among **_n_** players. Polynomials of degrees **_t - 1_** can be fully reconstructed if **_t_** points of them are spotted.
+One way to share a secret private key among **_n_** players and have **_t_** of them able to find it is using the [Shamir Secret Sharing](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing) method. Using this method, a random polynomial **_f(x) = a<sub>**_0_**</sub> + a<sub>**_1_**</sub>x + a<sub>**_2_**</sub>x<sup>2_** </sup>+ … + a<sub>**_T-1_**</sub>x<sup>t-1_**  </sup>_**is created where **_f(0)_** or **_a<sub>**_0_**</sub>_** is the secret to be shared and then **_n_** points of it are distributed among **_n_** players. Polynomials of degrees **_t - 1_** can be fully reconstructed if **_t_** points of them are spotted.
 
 Let's assume we want to share a secret number between 3 players where any 2 of them could find the secret number by collaborating together. For that, we can make a 1-degree polynomial **_f(x) = ax + b_,** where **b** is a secret number to be shared, and **_a_** is a random number. If **_f(1)_**, **_f(2)_** and **_f(3)_** are calculated and privately shared among 3 players, only 2 them are enough to collaborate and reconstruct the whole graph, and therefore, its cross point with the **_Y_** axis, that is, the secret number or **_b_**.
 
@@ -153,9 +150,9 @@ This temporary key pair is signed by their permanent private key. This signature
 
 The Schnorr signature is generally preferred among various signing algorithms for TSS since its linear nature makes it more straightforward to use in threshold settings.
 
-Providing that the secret key is **_x_**, and the public key is **_y_**, where **_y = g<sup>**_x_**</sup>_**; the Standard Schnorr signature on the message m takes the following steps:
+Providing that the secret key is **_x_**, and the public key is **_y_**, where **_y = g<sup>x</sup>_**; the Standard Schnorr signature on the message m takes the following steps:
 
-- First, a random nonce **_k_** is chosen where its public key is **_r = g<sup>**_k_**</sup>_**
+- First, a random nonce **_k_** is chosen where its public key is **_r = g<sup>k</sup>_**
 
 - The challenge is then computed as **_e = H (r , m)_**
 
@@ -163,11 +160,11 @@ Providing that the secret key is **_x_**, and the public key is **_y_**, where *
 
 The following is done to verify the standard signature:
 
-- The verification r is calculated as **_r<sub>**_v_**</sub> = g<sup>**_s_**</sup> . y<sup>**_e_**</sup>_**
+- The verification **_r_** is calculated as **_r<sub>v</sub> = g<sup>s</sup> . y<sup>e</sup>_**
 
-- Then the verification e is **_e<sub>**_v_**</sub> = H(r<sub>**_v_**</sub>, m)_.**
+- Then the verification **_e_** is **_e<sub>v</sub> = H(r<sub>v</sub>, m)_**.
 
-The signature is verified if the verification **_e<sub>**_v_**</sub>_** is identical to the challenge shared as **_e_**.
+The signature is verified if the verification **e<sub>v</sub>** is identical to the challenge shared as **e**.
 
 
 ## Threshold Schnorr Signature
@@ -176,7 +173,7 @@ But how do we make a threshold signature with a distributed key as if a single s
 
 It is usual practice in threshold signature schemes to have a separate DKG to create a key pair for the nonce besides the DKG for the main key pair. As shown in the equations below, if all players make a standard Schnorr signature using their own share of nonce and key and multiply their signatures by their Lagrange basis polynomial, the sum is identical to a signature made by the secret nonce and the secret key that is not accessible to any players.
 
-**Σ λ<sub>**_i_**</sub> . s<sub>**_i_**</sub> = Σ λ<sub>**_i_**</sub>  . (k<sub>**_i_**</sub> - x<sub>**_i_**</sub> . e)  = Σ λ<sub>**_i_**</sub> . k<sub>**_i_**</sub> -  Σ λ<sub>**_i_**</sub> x<sub>**_i_**</sub> . e =  k  - x . e = s**
+**_Σ λ<sub>i</sub> . s<sub>i</sub> = Σ λ<sub>i</sub> . (k<sub>i</sub> - x<sub>i</sub> . e) = (Σ λ<sub>i</sub> . k<sub>i</sub>) - (Σ λ<sub>i</sub> x<sub>i</sub> . e) = k - x . e = s_**
 
 In the approach above, each signature requires a new DKG to be used as a nonce. This is a multi-round and time-consuming process. 
 
@@ -189,4 +186,4 @@ The disadvantage to FROST is that its signing process is not robust. FROST trade
 
 FROST achieves improved efficiency in the optimistic case that no participant misbehaves. However, when a misbehaving player contributes malformed values during the protocol or simply refuses to participate, honest players can identify and exclude the misbehaving player and re-run the protocol.
 
- Further, because FROST does not provide robustness, FROST is secure so long as the adversary controls fewer than the threshold t participants, an improvement over robust designs, which can, at best, provide security for t <= n/2.
+ Further, because FROST does not provide robustness, FROST is secure so long as the adversary controls fewer than the threshold t participants, an improvement over robust designs, which can, at best, provide security for **_t <= n/2**_.
