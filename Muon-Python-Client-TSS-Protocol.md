@@ -34,9 +34,9 @@ To achieve the above, a private key must be shared among **_n_** players so that
 
 ## Shamir Secret Sharing (SSS)
 
-One way to share a secret private key among **_n_** players and have **_t_** of them able to find it is using the [Shamir Secret Sharing](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing) method. Using this method, a random polynomial **_f(x) = a<sub>**_0_**</sub> + a<sub>**_1_**</sub>x + a<sub>**_2_**</sub>x<sup>2_** </sup>+ … + a<sub>**_T-1_**</sub>x<sup>t-1_**  </sup>_**is created where **_f(0)_** or **_a<sub>**_0_**</sub>_** is the secret to be shared and then **_n_** points of it are distributed among **_n_** players. Polynomials of degrees **_t - 1_** can be fully reconstructed if **_t_** points of them are spotted.
+One way to share a secret private key among **_n_** players and have **_t_** of them able to find it is using the [Shamir Secret Sharing](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing) method. Using this method, a random polynomial **_f(x) = a<sub>0</sub> + a<sub>1</sub>x + a<sub>2</sub>x<sup>2</sup>+ … + a<sub>t-1</sub>x<sup>t-1_**  is created where **_f(0)_** or **_a<sub>0</sub>_** is the secret to be shared and then **_n_** points of it are distributed among **_n_** players. Polynomials of degrees **_t - 1_** can be fully reconstructed if **_t_** points of them are spotted.
 
-Let's assume we want to share a secret number between 3 players where any 2 of them could find the secret number by collaborating together. For that, we can make a 1-degree polynomial **_f(x) = ax + b_,** where **b** is a secret number to be shared, and **_a_** is a random number. If **_f(1)_**, **_f(2)_** and **_f(3)_** are calculated and privately shared among 3 players, only 2 them are enough to collaborate and reconstruct the whole graph, and therefore, its cross point with the **_Y_** axis, that is, the secret number or **_b_**.
+Let's assume we want to share a secret number between 3 players where any 2 of them could find the secret number by collaborating together. For that, we can make a 1-degree polynomial **_f(x) = ax + b_,** where **_b_** is a secret number to be shared, and **_a_** is a random number. If **_f(1)_**, **_f(2)_** and **_f(3)_** are calculated and privately shared among 3 players, only 2 them are enough to collaborate and reconstruct the whole graph, and therefore, its cross point with the **_Y_** axis, that is, the secret number or **_b_**.
 
 ![](https://lh7-us.googleusercontent.com/Oqf8IsUo18dI-dIOxY1I7RIauz2Rc4Xz0Z80lxS2pRwH5LsvzC683Ns_ewsT1vBMt0pyLqaPpu7Nm7mq4760OYDJhrYmJ97xVt8-rvZo4l-1fhkPzjyVmUKF8ZRQP9x9lGby3xzdcOiYlDVWnd4E8Q)
 
@@ -44,7 +44,7 @@ A 1-degree polynomial can be reconstructed by having 2 points, like two dots on 
 
 Reconstruction could be done with [Lagrange Interpolation](https://en.wikipedia.org/wiki/Lagrange_polynomial), which provides a mathematical formula that helps reconstruct the complete polynomial of **_t - 1_** degree if **t** points are provided.
 
-Suppose we have a 2-degree polynomial **_f(x)_** where **_f(2) = 1942, f(4) = 3402,_** and **_f(5)_** __**_= 4414_** and we aim to reconstruct the whole polynomial. With Lagrange Interpolation, we calculate three basis 2-degree polynomials with the following formula:
+Suppose we have a 2-degree polynomial **_f(x)_** where **_f(2) = 1942_**, **_f(4) = 3402,_** and **_f(5) = 4414_** and we aim to reconstruct the whole polynomial. With Lagrange Interpolation, we calculate three basis 2-degree polynomials with the following formula:
 
 ![](https://lh7-us.googleusercontent.com/AMZbmudAqShJcv-gBNQthI16TLh5mWevPP51FTMMQ0U4c0UUZzhsRI76HSAHiNECKGX1AEZj2OGG1lZpNPJLLNdcM_jj4rCQ1MM4PnzUe-3YlNAUtm0RoyAngD1gzLGeeO5JZtW04KvO_PgvZOuNlg)
 
