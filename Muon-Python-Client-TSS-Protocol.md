@@ -71,7 +71,7 @@ For instance, consider players **1**, **2** and **3** and have them produce and 
 
 # ![](https://lh7-us.googleusercontent.com/HgW5bsz6BhC96i2dtanDweNWpnOUF-MjqmStkypm4LNDqTfApjmr2aumng0ExNb8bWVqU6yoJmg7w8FvxSYyPmjM_YQVEVjSiiYwmvBdVXXJkU4ZGOa254zXqQ_DBO10MgJNFFOV6bP5v7Rw0wc4qA)
 
-For player **1** to calculate **_s(1)_**, ****he ****calculates **_f(1)_** and then ****privately receives **_g(1)_** and **_h(1)_** from players **2** and **3.** By summing up all these values, he then calculates **_s(1) = f(1) + g(1) + h(1)_**
+For player **1** to calculate **_s(1)_**, he calculates **_f(1)_** and then privately receives **_g(1)_** and **_h(1)_** from players **2** and **3.** By summing up all these values, he then calculates **_s(1) = f(1) + g(1) + h(1)_**
 
 ![](https://lh7-us.googleusercontent.com/UvVNc7pFMePm-pNfyHpVw91Tm4dTpaYGQA8bYQbjaGV9tkjxKIcEd_KIkdaG0mhB5ub0tinCJswi1sbRQznAEIjDAmbrRYK8JYdEQF6YSrV0nfoZrIAnn8O4VzHeNSdl3hwUaTysdo6D52mCQ3qrQw)
 
@@ -109,7 +109,7 @@ Upon receiving the zero-knowledge proof, each player recalculates the hash based
 
 What should be done when a player shares invalid data with others or is nonresponsive? An approach would be requiring players to calculate their secret share as the sum of all secret shares they have received and successfully verified and ignoring the ones they have not or failed to verify. However, this enables a single malicious player to, for instance, stop a 5 out of  7 DKG by being responsive to 3 players while not responding to the other 3. In this scenario, 3 honest players will reach one whole polynomial while the others reach a different one.
 
-![](https://lh7-us.googleusercontent.com/EUjDFJvV_couq6zbjElsHRoVUiwAcfImauNKzYfcDdAp7ysOg9yGJPa3eXXi5Q3ukJ2ePwe4LuEtQorKbmhQ9SiI9Hl5KZ3dh5md0Qcgjdz4lg6ZOy813qPXxQ51i8d-vd6KOpdKJ6h957ZqSMjixg)
+<img align="right" src="https://lh7-us.googleusercontent.com/EUjDFJvV_couq6zbjElsHRoVUiwAcfImauNKzYfcDdAp7ysOg9yGJPa3eXXi5Q3ukJ2ePwe4LuEtQorKbmhQ9SiI9Hl5KZ3dh5md0Qcgjdz4lg6ZOy813qPXxQ51i8d-vd6KOpdKJ6h957ZqSMjixg" width="300" />
 
 This is why a round is usually added to process broadcasted complaints against non-responsive or malicious players where verification of their shared secrets fails. In this round, each player acts as follows:
 
@@ -127,7 +127,7 @@ Using complete graphs for handling complaints, all six honest players reach a co
 
 But what if 2 malicious players refuse to respond to only one player each? The DKG is supposed to still work out with 5 honest players, but let's see if that is actually the case.
 
-![](https://lh7-us.googleusercontent.com/SrYYtQzpsY-JBv18chkuegtLQSc9ValhEGAUQaBheeLanAuvsZEIiXI8znV2ucVM_6MtJvVHMqhy5ucMtSIs4z_wvGPVTRv3xRPiLDPYAZkF4ZBEkUC_WMYqJ52whe0C9uxwX6hYiyE0J1zwuitfxQ)
+<img align="right" src="https://lh7-us.googleusercontent.com/SrYYtQzpsY-JBv18chkuegtLQSc9ValhEGAUQaBheeLanAuvsZEIiXI8znV2ucVM_6MtJvVHMqhy5ucMtSIs4z_wvGPVTRv3xRPiLDPYAZkF4ZBEkUC_WMYqJ52whe0C9uxwX6hYiyE0J1zwuitfxQ" width="300" />
 
 Using the above graph-based approach, our 3 honest players, who are adversaries of no complaints, find four different complete graphs, one of which they must select randomly. In this scenario, there is a high chance for one or both malicious players to be included in the randomly selected 5-node graphs that honest players reach to form while one or two honest players are removed. The high chance of excluding honest players and including malicious players enables malicious players to stop the network from generating signatures in the future. 
 
