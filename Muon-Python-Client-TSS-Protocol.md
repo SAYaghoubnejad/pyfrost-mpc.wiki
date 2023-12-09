@@ -1,23 +1,3 @@
-[Abstract](#Abstract)
-
-[Threshold Signature Scheme (TSS)](#Threshold-Signature-Scheme-TSS)
-
-[Shamir Secret Sharing (SSS)](#Shamir-Secret-Sharing-SSS)
-
-[Distributed Key Generation (DKG)](#Distributed-Key-Generation-DKG)
-
-[Verifiable Secret Sharing (VSS)](#Verifiable-Secret-Sharing-VSS)
-
-[Proof of Knowledge](#Proof-of-Knowledge)
-
-[Handling Complaints](#Handling-Complaints)
-
-[Standard Schnorr Signature](#Standard-Schnorr-Signature)
-
-[Threshold Schnorr Signature](#Threshold-Schnorr-Signature)
-
-[Flexible Round-Optimised Threshold Schnorr Signature (FROST)](#Flexible-Round-Optimised-Threshold-Schnorr-Signature-FROST)
-
 ## Abstract
 
 This document provides an in-depth overview of the protocols integrated into Muon's Python Threshold Signature Scheme (TSS) client, specifically focusing on the Distributed Key Generation (DKG) and signing procedures. Muon adopts a single-round standard FROST protocol for its signing operations, enhancing the security and efficiency of the process. Additionally, a customised variant of the FROST protocol is employed in the context of DKG to detect and address potential malicious behaviour where cheating entities abort to share secrets selectively with some honest players to exclude them from the DKG process. This modification enhances Muon's DKG mechanism, ensuring immunity against all kinds of malicious activities.
