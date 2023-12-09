@@ -186,4 +186,4 @@ The disadvantage to FROST is that its signing process is not robust. FROST trade
 
 FROST achieves improved efficiency in the optimistic case that no participant misbehaves. However, when a misbehaving player contributes malformed values during the protocol or simply refuses to participate, honest players can identify and exclude the misbehaving player and re-run the protocol.
 
- Further, because FROST does not provide robustness, FROST is secure so long as the adversary controls fewer than the threshold t participants, an improvement over robust designs, which can, at best, provide security for **_t <= n/2**_.
+ Further, because FROST does not provide robustness, FROST is secure so long as the adversary controls fewer than the threshold t participants, an improvement over robust designs, which can, at best, provide security for **_t <= n/2_**.
