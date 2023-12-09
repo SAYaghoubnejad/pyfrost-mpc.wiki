@@ -83,7 +83,7 @@ The exact process stands for sharing a **_t - 1_** degree polynomial between **N
 
 ## Verifiable Secret Sharing (VSS)
 
-What if instead of producing a polynomial **_f(x)_** of _t - 1_ degree and sharing **_f(i)_** with player **_i_**, a malicious player shares some junk data with other players to prevent the formation of a consistent summed-up polynomial of **_t - 1_** degree? A successful attack in the above scenario results in different combinations of **_t_** players producing different polynomials in their collaboration to reconstruct the whole. [Feldman’s Scheme for Verifiable Secret Sharing](https://en.wikipedia.org/wiki/Verifiable_secret_sharing) is a typical approach to stop such attacks.
+What if instead of producing a polynomial **_f(x)_** of _t - 1_ degree and sharing **_f(i)_** with player **_i_**, a malicious player shares some junk data with other players to prevent the formation of a consistent summed-up polynomial of **_t - 1_** degree? A successful attack in the above scenario results in different combinations of **_t_** players producing different polynomials in their collaboration to reconstruct the whole. [Feldman’s Scheme for Verifiable Secret Sharing](https://ieeexplore.ieee.org/document/4568297) is a typical approach to stop such attacks.
 
 In this scheme, all nodes must produce a public commitment based on the randomly produced polynomial of **_t - 1_** degree. These commitments that are assumed to be visible by all players enable them to verify that the **_f(i)_** they receive is calculated based on the public commitment.
 
