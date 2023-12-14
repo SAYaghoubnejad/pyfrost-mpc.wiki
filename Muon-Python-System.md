@@ -16,8 +16,11 @@ Our system has 3 main components:
 2. Registy
 3. Signature Aggregator
 
-<img src="Images/Frost-System-light.svg" alt="Muon System Components" media="(prefers-color-scheme: light)">
-<img src="Images/Frost-System-dark.svg" alt="Muon System Components" media="(prefers-color-scheme: dark)">
+<div align="center">
+    <img src="Images/Frost-System-dark.svg" alt="Muon System Components">
+    <p><i>Fig 1: Different components of Muon network and the connection between each components</i></p>
+</div>
+
 
 
 
